@@ -1,0 +1,13 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - hireatlas_mongo:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: hireatlas
+
+volumes:
+  hireatlas_mongo:
